@@ -1,1764 +1,404 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indah's Porto</title>
-    <style>
-        @font-face {
-            font-family: 'Graphique Pro Local';
-            src: url('fonts/GraphiquePro.ttf') format('truetype');
-            font-weight: 900;
-            font-style: normal;
-        }
-        @font-face {
-            font-family: 'Bebas Neue';
-            src: url('fonts/BebasNeue-Regular.ttf') format('truetype');
-            font-weight: 900;
-            font-style: normal;
-        }
-
-        :root {
-            --n-red: #e50914;
-            --n-black: #141414;
-            --n-dark: #181818;
-        }
-
-        .logo { 
-            color: var(--n-red); 
-            font-family: 'Graphique Pro Local', sans-serif; 
-            font-size: 2.5rem; 
-            font-weight: 900;
-            text-decoration: none !important; 
-            border: none !important; 
-            display: inline-block;
-        }
-
-        body {
-            background-color: var(--n-black);
-            color: white;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            margin: 0;
-            overflow-x: hidden;
-        }
-
-        /* Navbar */
-        nav {
-            position: fixed;
-            top: 0; 
-            width: 100%;
-            padding: 15px 4%;
-            display: flex;
-            align-items: center;
-            background-color: rgba(20, 20, 20, 0.6); 
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            z-index: 1000;
-            box-sizing: border-box;
-        }
-
-        .nav-content {
-            display: flex;
-            align-items: center;
-            width: 100%;
-        }
-
-        /* Navigasi Links */
-        .nav-links {
-            display: flex;
-            list-style: none;
-            margin: 0 0 0 40px;
-            padding: 0;
-            gap: 20px;
-        }
-
-        .nav-item {
-            color: #e5e5e5;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 400;
-            transition: color 0.3s ease;
-            padding: 5px 0;
-            border-bottom: 3px solid transparent; 
-        }
-
-        .nav-item:hover {
-            color: #b3b3b3;
-        }
-
-        .nav-item.active {
-            color: #fff;
-            font-weight: 700;
-            border-bottom: 3px solid var(--n-red);
-        }
-       
-        .logo:hover {
-            text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
-        }
-
-        .hero {
-            height: 85vh;
-            background: linear-gradient(to right, rgba(0,0,0,0.95) 25%, transparent), 
-                        url('images/trial2 (1).png') center/cover;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 4%;
-            perspective: 800px;
-        }
-
-        .hero h1 {
-            font-family: 'Bebas Neue', cursive;
-            font-size: 6rem;
-            margin: 0 0 0 30px;
-            color: var(--n-red);
-            transform: rotateX(15deg) scale(1.05);
-            text-shadow: 0px 15px 30px rgba(0,0,0,0.8);
-            letter-spacing: 2px;
-        }
-
-        .hero p {
-            max-width: 600px;
-            font-size: 1.1rem;
-            margin: 20px 0;
-            color: #d2d2d2;
-            line-height: 1.5;
-        }
-
-        .btn-group { display: flex; gap: 15px; }
-        .btn { 
-            padding: 12px 30px; 
-            border-radius: 4px; 
-            font-weight: bold; 
-            cursor: pointer; 
-            border: none; 
-            font-size: 1.1rem;
-            font-family: 'Bebas Neue', cursive;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box;
-        }
-        .btn-red { background: var(--n-red); color: white; }
-        .btn-gray { background: rgba(109, 109, 110, 0.7); color: white; }
-        .btn-download { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.35); }
-        .btn-download:hover { border-color: var(--n-red); color: var(--n-red); }
-
-        .cv-modal-body {
-            padding: 28px 40px 34px;
-        }
-
-        .cv-modal-note {
-            margin: 0 0 22px;
-            color: #c7c7c7;
-            line-height: 1.6;
-        }
-
-        .cv-options {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .cv-option {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            min-height: 0;
-            padding: 18px;
-            border-radius: 8px;
-            border: 1px solid #333;
-            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-            color: white;
-            text-decoration: none;
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .cv-option:hover {
-            border-color: var(--n-red);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(229,9,20,0.18);
-        }
-
-        .cv-option strong {
-            font-family: 'Bebas Neue', cursive;
-            font-size: 1.5rem;
-            color: var(--n-red);
-            letter-spacing: 0.5px;
-        }
-
-        .cv-option span {
-            color: #d9d9d9;
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-
-        .cv-option small {
-            color: #999;
-            font-size: 0.82rem;
-        }
-
-        /* Row Layout */
-        .row { padding: 3rem 4% 0; }
-        .row h2 { 
-            font-family: 'Bebas Neue', cursive; 
-            font-size: 1.8rem; 
-            margin-bottom: 15px;
-        }
-
-        .row-container {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            padding: 20px 0 20px 15px;
-        }
-        .row-container::-webkit-scrollbar { display: none; }
-
-        /* Cards */
-        .card {
-            min-width: 300px;
-            height: 170px;
-            background: var(--n-dark);
-            border-radius: 4px;
-            position: relative;
-            transition: 0.4s;
-            cursor: pointer;
-            border: 1px solid #333;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-            transform-origin: center center;
-        }
-        .card:hover {
-            border-color: var(--n-red);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(229,9,20,0.3);
-        }
-        .card h4 { font-family: 'Bebas Neue', cursive; font-size: 1.4rem; color: var(--n-red); margin: 0; }
-        .card p { font-size: 0.8rem; color: #aaa; margin-top: 5px; }
-        
-        /* Paper Cards with Background Images */
-        .card[data-paper="paper1"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/paper1.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-paper="paper2"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/paper2.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-paper="paper3"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/paper3.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-paper="paper4"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/paper4.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-paper] > div {
-            position: relative;
-            z-index: 1;
-        }
-        
-        /* Project Cards with Background Images */
-        .card[data-project="proj1"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj1.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj2"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj2.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj3"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj3.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj4"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj4.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj5"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj5.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj6"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj6.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj7"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj7.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj8"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj8.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj9"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj9.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj10"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj10.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj11"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj11.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj12"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj12.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project="proj13"]::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj13.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.2;
-            z-index: 0;
-        }
-        
-        .card[data-project] > div {
-            position: relative;
-            z-index: 1;
-        }
-        
-        /* Top Cards */
-        .top-card {
-            width: 250px;
-            height: 350px;
-            background: var(--n-dark);
-            border-radius: 4px;
-            position: relative;
-            transition: 0.4s;
-            cursor: pointer;
-            border: 1px solid #333;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            padding: 0;
-            overflow: hidden;
-            transform-origin: center center;
-            flex-shrink: 0;
-        }
-        
-        .top-card:hover {
-            border-color: var(--n-red);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(229,9,20,0.3);
-        }
-        
-        .top-card-number {
-            position: absolute;
-            left: 10px;
-            bottom: 10px;
-            font-family: 'Bebas Neue', cursive;
-            font-size: 12rem;
-            line-height: 1;
-            font-weight: 900;
-            color: #000;
-            text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
-            z-index: 1;
-            opacity: 0.9;
-        }
-        
-        .top-card-content {
-            position: relative;
-            z-index: 2;
-            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
-            width: 100%;
-            padding: 100px 20px 20px;
-            text-align: left;
-        }
-        
-        .top-card h4 { 
-            font-family: 'Bebas Neue', cursive; 
-            font-size: 1.5rem; 
-            color: var(--n-red); 
-            margin: 0 0 5px 0; 
-        }
-        
-        .top-card p { 
-            font-size: 0.85rem; 
-            color: #ccc; 
-            margin: 0; 
-            line-height: 1.3;
-        }
-        
-        /* Top Paper Cards with Background Images */
-        .top-card[data-paper="paper1"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/paper1.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-paper="paper2"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/paper2.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-paper="paper3"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/paper3.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-paper="paper4"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/paper4.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        /* Top Project Cards with Background Images */
-        .top-card[data-project="proj1"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj1.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj2"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj2.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj3"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj3.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj4"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj4.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj5"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj5.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj6"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj6.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj7"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj7.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj8"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj8.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj9"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj9.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj10"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj10.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj11"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj11.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj12"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj12.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-        
-        .top-card[data-project="proj13"]::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('images/proj13.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            z-index: 0;
-        }
-
-        /* Modal / Popup Styling */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.9);
-            animation: fadeIn 0.3s;
-        }
-
-        .modal-content {
-            background-color: var(--n-dark);
-            margin: 5% auto;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 700px;
-            max-height: 80vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
-        }
-
-        .modal-header { 
-            padding: 40px 40px 20px; 
-            border-bottom: 1px solid #333; 
-        }
-        .modal-header h2 { 
-            font-family: 'Bebas Neue', cursive; 
-            font-size: 2.5rem; 
-            color: var(--n-red);
-            margin: 0;
-        }
-
-        .close {
-            position: absolute;
-            right: 20px; top: 15px;
-            color: white; font-size: 30px; cursor: pointer;
-        }
-
-        .modal-body { padding: 30px 40px; line-height: 1.6; color: #ccc; }
-        .modal-body h3 { font-family: 'Bebas Neue', cursive; color: white; margin-top: 20px; }
-        
-        .modal-footer { padding: 20px 40px 40px; display: flex; gap: 15px; }
-        .modal-footer.profile-actions { justify-content: center; }
-        .modal-footer.profile-actions .link-btn {
-            min-width: 120px;
-            text-align: center;
-        }
-        .link-btn {
-            padding: 10px 20px; border-radius: 4px; text-decoration: none; 
-            font-weight: bold; font-family: 'Bebas Neue', cursive; font-size: 1.1rem;
-        }
-        .btn-github { background: white; color: black; }
-        .btn-demo { background: var(--n-red); color: white; }
-
-        footer { padding: 60px 4%; text-align: center; color: #808080; border-top: 1px solid #333; }
-        
-        /* Contacts Section */
-        .contacts-section {
-            padding: 5rem 4%;
-            text-align: center;
-        }
-        
-        .contacts-section h2 {
-            font-family: 'Bebas Neue', cursive;
-            font-size: 3rem;
-            color: var(--n-red);
-            margin-bottom: 40px;
-        }
-        
-        .social-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .social-card {
-            background: var(--n-dark);
-            padding: 40px 30px;
-            border-radius: 8px;
-            border: 2px solid #333;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: block;
-        }
-        
-        .social-card:hover {
-            border-color: var(--n-red);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(229,9,20,0.3);
-        }
-        
-        .social-icon-img {
-            width: 50px;           
-            height: 50px;          
-            object-fit: contain;  
-            margin-bottom: 15px;   
-            transition: transform 0.3s ease;
-        }
-
-        .social-card:hover .social-icon-img {
-            transform: scale(1.1);
-        }
-        
-        .social-card h3 {
-            font-family: 'Bebas Neue', cursive;
-            color: white;
-            font-size: 1.5rem;
-            margin: 10px 0;
-        }
-        
-        .social-card p {
-            color: #aaa;
-            font-size: 0.9rem;
-            margin: 0;
-        }
-        
-        /* Profile Modal Styling */
-        .profile-modal-body {
-            padding: 30px 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        
-        .profile-photo {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--n-red);
-            margin-bottom: 20px;
-            box-shadow: 0 0 20px rgba(229,9,20,0.3);
-        }
-        
-        .profile-info-grid {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .info-item {
-            background: rgba(255,255,255,0.05);
-            padding: 15px 20px;
-            border-radius: 6px;
-            border-left: 3px solid var(--n-red);
-            text-align: left;
-        }
-        
-        .info-item h4 {
-            font-family: 'Bebas Neue', cursive;
-            color: var(--n-red);
-            font-size: 1.2rem;
-            margin: 0 0 8px 0;
-        }
-        
-        .info-item p {
-            color: #e5e5e5;
-            margin: 0;
-            font-size: 0.95rem;
-        }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
-        
-        .skill-tag {
-            background: var(--n-red);
-            padding: 8px 12px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            color: white;
-            font-weight: bold;
-        }
-        
-        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
-        
-        /* Mobile Responsive Design */
-        @media (max-width: 768px) {
-            nav {
-                padding: 10px 3%;
-            }
-            
-            .logo {
-                font-size: 1.5rem;
-            }
-            
-            .nav-links {
-                gap: 10px;
-                margin: 0 0 0 15px;
-            }
-            
-            .nav-item {
-                font-size: 0.75rem;
-            }
-            
-            .hero {
-                height: 70vh;
-                padding: 0 3%;
-                background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.85) 100%), 
-                            url('images/trial2 (2).png') center/cover;
-            }
-            
-            .hero h1 {
-                font-size: 3rem;
-                margin: 0 0 0 10px;
-                transform: none;
-                text-shadow: 0px 8px 15px rgba(0,0,0,0.9);
-            }
-            
-            .hero p {
-                font-size: 0.95rem;
-                max-width: 100%;
-                margin: 15px 0;
-            }
-            
-            .btn-group {
-                flex-direction: column;
-                gap: 10px;
-                width: 100%;
-            }
-            
-            .btn {
-                width: 100%;
-                padding: 10px 20px;
-                font-size: 1rem;
-            }
-            
-            .row {
-                padding: 2rem 3% 0;
-            }
-            
-            .row h2 {
-                font-size: 1.5rem;
-            }
-            
-            .row-container {
-                padding: 15px 0 15px 10px;
-            }
-            
-            .card {
-                min-width: 250px;
-                height: 150px;
-                padding: 15px;
-            }
-            
-            .card h4 {
-                font-size: 1.2rem;
-            }
-            
-            .card p {
-                font-size: 0.75rem;
-            }
-            
-            .top-card {
-                width: 200px;
-                height: 300px;
-                padding: 0;
-            }
-            
-            .top-card-number {
-                font-size: 10rem;
-                left: 5px;
-                bottom: 5px;
-            }
-            
-            .top-card-content {
-                padding: 80px 15px 15px;
-            }
-            
-            .top-card h4 {
-                font-size: 1.3rem;
-            }
-            
-            .top-card p {
-                font-size: 0.8rem;
-            }
-            
-            .modal-content {
-                width: 95%;
-                margin: 10% auto;
-                max-height: 85vh;
-            }
-            
-            .modal-header {
-                padding: 30px 20px 15px;
-            }
-            
-            .modal-header h2 {
-                font-size: 1.8rem;
-            }
-            
-            .modal-body {
-                padding: 20px;
-            }
-
-            .cv-modal-body {
-                padding: 20px;
-            }
-
-            .cv-options {
-                grid-template-columns: 1fr;
-            }
-            
-            .profile-modal-body {
-                padding: 20px;
-            }
-            
-            .profile-photo {
-                width: 150px;
-                height: 150px;
-            }
-            
-            .modal-footer {
-                padding: 15px 20px 30px;
-                flex-direction: column;
-            }
-
-            .modal-footer.profile-actions {
-                flex-direction: row;
-                justify-content: center;
-                gap: 10px;
-                flex-wrap: wrap;
-            }
-            
-            .link-btn {
-                width: 100%;
-                text-align: center;
-                padding: 12px 20px;
-            }
-
-            .modal-footer.profile-actions .link-btn {
-                width: auto;
-                min-width: 110px;
-                padding: 10px 16px;
-            }
-            
-            .contacts-section {
-                padding: 3rem 3%;
-            }
-            
-            .contacts-section h2 {
-                font-size: 2rem;
-            }
-            
-            .social-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            .social-card {
-                padding: 30px 20px;
-            }
-            
-            .close {
-                right: 15px;
-                top: 10px;
-                font-size: 25px;
-            }
-            
-            footer {
-                padding: 40px 3%;
-                font-size: 0.9rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .logo {
-                font-size: 1.2rem;
-            }
-            
-            .nav-links {
-                gap: 8px;
-                margin: 0 0 0 10px;
-            }
-            
-            .nav-item {
-                font-size: 0.7rem;
-                padding: 3px 0;
-            }
-            
-            .hero h1 {
-                font-size: 2.2rem;
-                margin: 0;
-            }
-            
-            .hero p {
-                font-size: 0.85rem;
-            }
-            
-            .card {
-                min-width: 200px;
-                height: 140px;
-            }
-            
-            .card h4 {
-                font-size: 1.1rem;
-            }
-            
-            .top-card {
-                width: 180px;
-                height: 280px;
-            }
-            
-            .top-card-number {
-                font-size: 8rem;
-            }
-            
-            .top-card h4 {
-                font-size: 1.2rem;
-            }
-            
-            .modal-header h2 {
-                font-size: 1.5rem;
-            }
-            
-            .contacts-section h2 {
-                font-size: 1.8rem;
-            }
-
-            .cv-option {
-                min-height: auto;
-                padding: 16px;
-            }
-            
-            .skills-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Indah Novita Tangdililing</title>
+  <meta name="description" content="Step into Indah’s room: projects, papers, experience and contact details of an Informatics student at Institut Teknologi Bandung.">
+  <meta name="theme-color" content="#1c5560">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Indah Novita Tangdililing">
+  <meta property="og:description" content="Step into Indah’s room: projects, papers, experience and contact details of an Informatics student at Institut Teknologi Bandung.">
+  <meta property="og:url" content="https://www.indaht.my.id/">
+  <meta property="og:image" content="https://www.indaht.my.id/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <!-- Fonts load first, before images, so text never flashes in the wrong typeface -->
+  <link rel="preload" href="assets/fonts/young-serif-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = 'js room loading'</script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <a class="skip" href="#about">Skip to content</a>
+  <div id="stage" aria-hidden="true"></div>
 
-    <nav>
-        <div class="nav-content">
-            <a href="#" class="logo">INDAH'S PORTO</a>
-            <ul class="nav-links">
-                <li><a href="#" class="nav-item active" onclick="setActive(this)">Home</a></li>
-                <li><a href="#projects" class="nav-item" onclick="setActive(this)">Projects</a></li>
-                <li><a href="#papers" class="nav-item" onclick="setActive(this)">Papers</a></li>
-                <li><a href="#contacts" class="nav-item" onclick="setActive(this)">Contacts</a></li>
-            </ul>
+  <header class="intro">
+    <div class="pin">
+      <h1>Indah Novita <span>Tangdililing</span></h1>
+      <div class="talk">
+        <div class="beat on">
+          <p>Informatics student at ITB who builds software and leads teams. This is my room, so have a look around.</p>
+          <p class="actions"><a class="btn" href="#contact">Work with me</a></p>
         </div>
-    </nav>
-
-    <header class="hero">
-        <h1>INDAH NOVITA TANGDILILING</h1>
-        <p>
-            A determined Informatics student at Institut Teknologi Bandung with a strong passion for using technology to
-create positive social impact. I am committed to continuous personal growth and meaningful contribution.
-        </p>
-        <div class="btn-group">
-            <button class="btn btn-red" onclick="scrollToContacts()">🕿 GET IN TOUCH</button>
-            <button class="btn btn-gray" onclick="openProfileModal()">ⓘ MY INFO </button>
-            <button type="button" class="btn btn-download" onclick="openCvModal()">⬇ DOWNLOAD CV</button>
-        </div>
-    </header>
-
-    <main id="home">
-        <section class="row" id="top-projects">
-            <h2>Top Projects</h2>
-            <div class="row-container" id="top-projects-container">
-            </div>
-        </section>
-
-        <section class="row">
-            <h2>Top Papers</h2>
-            <div class="row-container" id="top-papers-container">
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="row">
-            <h2>All Projects & Repositories</h2>
-            <div class="row-container" id="all-projects-container">
-                <!-- Auto-generated by JavaScript -->
-            </div>
-        </section>
-
-        <!-- Papers Section -->
-        <section id="papers" class="row">
-            <h2>Research Papers & Publications</h2>
-            <div class="row-container">
-                <div id="paper1" class="card" onclick="openModal('paper1')"></div>
-                <div id="paper2" class="card" onclick="openModal('paper2')"></div>
-                <div id="paper3" class="card" onclick="openModal('paper3')"></div>
-                <div id="paper4" class="card" onclick="openModal('paper4')"></div>
-            </div>
-        </section>
-
-        <!-- Contacts Section -->
-        <section id="contacts" class="contacts-section">
-            <h2>Let's Connect</h2>
-            <div class="social-grid">
-                <a href="https://instagram.com/indahtangdililing" target="_blank" class="social-card">
-                    <img src="images/instagram.png" alt="Instagram" class="social-icon-img">
-                    <h3>Instagram</h3>
-                    <p>@indahtangdililing</p>
-                </a>
-                <a href="https://www.linkedin.com/in/indah-tangdililing-7689731b4/" target="_blank" class="social-card">
-                    <img src="images/linkedin.png" alt="Linkedin" class="social-icon-img">
-                    <h3>LinkedIn</h3>
-                    <p>Indah Novita Tangdililing</p>
-                </a>
-                <a href="https://github.com/indahtangdililing" target="_blank" class="social-card">
-                    <img src="images/github.png" alt="Github" class="social-icon-img">
-                    <h3>GitHub</h3>
-                    <p>@indahtangdililing</p>
-                </a>
-                <a href="mailto:indahtangdililing@gmail.com" class="social-card">
-                    <img src="images/mail.png" alt="Mail" class="social-icon-img">
-                    <h3>Email</h3>
-                    <p>indahtangdililing@gmail.com</p>
-                </a>
-                <a href="https://wa.me/6281295694097" target="_blank" class="social-card">
-                    <img src="images/whatsapp.png" alt="Whatsapp" class="social-icon-img">
-                    <h3>WhatsApp</h3>
-                    <p>+62 812-9569-4097</p>
-                </a>
-                <a href="https://teams.microsoft.com/l/chat/0/0?users=19623088@mahasiswa.itb.ac.id" target="_blank" class="social-card">
-                    <img src="images/teams.png" alt="MS Teams" class="social-icon-img">
-                    <h3>MS Teams</h3>
-                    <p>19623088@mahasiswa.itb.ac.id</p>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <div class="modal-header">
-                <h2 id="modal-title">Title</h2>
-            </div>
-            <div class="modal-body" id="modal-body">
-                </div>
-            <div class="modal-footer" id="modal-footer">
-                </div>
-        </div>
+        <!-- The next two and the turning room only appear in the simple view -->
+        <div class="beat extra"><p><b>I build software.</b> From a hand-written operating system to live auctions, Android apps and models trained from scratch.</p></div>
+        <div class="beat extra"><p><b>I lead teams.</b> Graduation committees, mentor programs and student welfare. My biggest team so far had 100+ people.</p></div>
+      </div>
+      <div class="turntable" aria-hidden="true"><img src="assets/img/room.webp" data-night="assets/img/room-n.webp" alt="" width="1200" height="1050" loading="lazy"><canvas></canvas></div>
     </div>
+  </header>
 
-    <footer>
-        <p>indahtangdililing@gmail.com | Bandung, Jawa Barat </p>
-        <p>&copy; 2026 Indah Novita Tangdililing. Inspired by Netflix.</p>
-    </footer>
+  <nav class="tags" aria-label="Main">
+    <a href="#about" data-spot="about">About me</a>
+    <a href="#projects" data-spot="projects">Projects</a>
+    <a href="#papers" data-spot="papers">Papers</a>
+    <a href="#experience" data-spot="experience">Experience</a>
+    <a href="#cv" data-spot="cv">CV</a>
+    <a href="#contact" data-spot="contact">Contact</a>
+  </nav>
 
-    <script>
-        const topProjectIds = ['proj1', 'proj2', 'proj5', 'proj10', 'proj13'];
-        const topPaperIds = ['paper1', 'paper2', 'paper3'];
-        
-        const allProjectIds = ['proj1', 'proj2', 'proj3', 'proj4', 'proj5', 'proj6', 'proj7', 'proj8', 'proj9', 'proj10', 'proj11', 'proj12', 'proj13', 'proj14', 'proj16', 'proj17'];
-        const allPaperIds = ['paper1', 'paper2', 'paper3', 'paper4'];
-        
-        const projectData = {
-            proj1: {
-                title: "BIDBUNNY - AUCTION PLATFORM",
-                desc: "A modern online auction platform featuring a real-time bidding system.",
-                features: ["Real-time bidding system", "User authentication", "Responsive UI"],
-                tech: "Next.js, TypeScript, PostgreSQL, TailwindCSS",
-                github: "https://github.com/aliyahusnaf/bevinda-BidBunny"
-            },
-            proj2: {
-                title: "Nimonspedia - MARKETPLACE WEBSITE",
-                desc: "A modern online marketplace and auction platform with a real-time bidding system.",
-                features: ["Real-time bidding system", "User authentication", "Responsive UI"],
-                tech: "Next.js, TypeScript, PostgreSQL, TailwindCSS",
-                github: "https://github.com/indahtangdililing/milestone-1-tugas-besar-if-3110-web-based-development-k01-20"
-            },
-            proj3: {
-                title: "Luma_OSjang - CUSTOM OS",
-                desc: "A custom Operating System implementing memory management, process handling, and filesystem structures.",
-                features: ["Context Switching", "Interrupt Handling", "Memory Paging", "Disk I/O Mastery"],
-                tech: "C, Shell, Assembly",
-                github: "https://github.com/indahtangdililing/Luma_OSjang"
-            },
-            proj4: {
-                title: "Minekrep - RECIPE FINDER",
-                desc: "A web-based recipe finder for Little Alchemy 2 elements using BFS and DFS algorithms with multithreading support.",
-                features: ["Web Scraping", "BFS/DFS Algorithm", "Multithreading Efficiency", "Interactive UI"],
-                tech: "Go (Golang), React.js, Node.js, Docker",
-                github: "https://github.com/indahtangdililing/Tubes2_Minekrep"
-            },
-            proj5: {
-                title: "ATS - APPLICANT TRACKING SYSTEM",
-                desc: "An applicant tracking system utilizing string matching algorithms to match candidate qualifications from CVs.",
-                features: ["KMP Algorithm", "Boyer-Moore Algorithm", "Fuzzy Search", "PDF Text Extraction"],
-                tech: "Python, MySQL, Flask/Django",
-                github: "https://github.com/indahtangdililing/Tubes3_string-mancing"
-            },
-            proj6: {
-                title: "IQ PUZZLE PRO SOLVER",
-                desc: "An automated solver for the IQ Puzzle Pro board game using the Brute Force method.",
-                features: ["Brute Force Algorithm", "Custom Board Config", "Solution Exporter", "Txt File Parser"],
-                tech: "Java",
-                github: "https://github.com/indahtangdililing/Tucil1_13523047"
-            },
-            proj7: {
-                title: "LOCAL SEARCH SCHEDULER",
-                desc: "An automated university course scheduling application designed to minimize student and room conflicts.",
-                features: ["Genetic Algorithm", "Simulated Annealing", "Hill Climbing", "GUI Dashboard"],
-                tech: "Python, Tkinter/PyQt",
-                github: "https://github.com/indahtangdililing/Tubes1AI-noname"
-            },
-            proj8: {
-                title: "QUADTREE IMAGE COMPRESSION",
-                desc: "An image compression program based on the Quadtree algorithm, capable of reducing file sizes efficiently.",
-                features: ["Quadtree Compression", "Visual Analysis", "GIF Export Animation", "Bit Depth Optimization"],
-                tech: "Java",
-                github: "https://github.com/indahtangdililing/Tucil2_13523047_13523139"
-            },
-            proj9: {
-                title: "POPOSHIROYO - ROBOT BATTLE",
-                desc: "Implementation of Greedy algorithms on Robocode Tank Royale bots to achieve automated battle victories.",
-                features: ["Greedy Movement", "Spiral & Zig-zag Patterns", "Enemy Tracking", "Strategic Shooting"],
-                tech: "Java",
-                github: "https://github.com/indahtangdililing/Tubes1_PopoShiroyo"
-            },
-            proj10: {
-                title: "AI STUDENT PREDICTOR",
-                desc: "A machine learning model for student status classification using various intelligent algorithms.",
-                features: ["Logistic Regression", "Support Vector Machine (SVM)", "Decision Tree (C4.5)", "Data Preprocessing"],
-                tech: "Python",
-                github: "https://github.com/indahtangdililing/tubes2-ai-katakefasangkabaik"
-            },
-            proj11: {
-                title: "INDONESIAN PASCAL COMPILER",
-                desc: "A custom compiler for the Pascal-S language featuring keywords in the Indonesian language.",
-                features: ["Lexical Analysis (DFA)", "Syntax Analysis", "Semantic Analysis", "Abstract Syntax Tree (AST)"],
-                tech: "Python",
-                github: "https://github.com/indahtangdililing/NTT-Tubes-IF2224"
-            },
-            proj12: {
-                title: "PURRY LEVELING - RPG GAME",
-                desc: "A C++ based turn-based RPG game implementing advanced Object-Oriented Programming (OOP) principles.",
-                features: ["Character Class System", "Dungeon Exploration", "Inventory Management", "OOP Inheritance & Polymorphism"],
-                tech: "C++",
-                github: "https://github.com/indahtangdililing/if2010-2425-tubes-1-kkp"
-            },
-            proj13: {
-                title: "O.W.C.A LOGISTICS SYSTEM",
-                desc: "An enterprise-grade logistics management application with dynamic plugin architecture and real-time tracking.",
-                features: ["Plugin Architecture", "Role-Based Access Control", "JavaFX UI", "Real-time Shipment Tracking"],
-                tech: "Java, JavaFX, Maven, JSON",
-                github: "https://github.com/indahtangdililing/if2010-tubes-2-2425-kkp"
-            },
-            proj14: {
-                title: "TCP-LIKE TRANSPORT LAYER",
-                desc: "A compact, academic Python project implementing a simplified TCP-like transport layer and client-server applications that demonstrate reliable data transfer, packet segmentation, and integrity checking.",
-                features: ["Custom packet and segment structures in segment.py", "Checksum routines for corrupted packet detection", "tcp_socket.py abstraction with sequencing and retransmission", "Client and server apps for end-to-end communication", "Utility helpers and command-line runner for testing scenarios"],
-                tech: "Python 3, socket, threading",
-                github: "https://github.com/labsister22/tugas-besar-if2230-jaringan-komputer-wkwkwkwkwk"
-            },
-            proj16: {
-                title: "ML - FFNN PREDICTOR",
-                desc: "Created a custom feedforward neural network to predict student placement from tabular data.",
-                features: ["Custom layers, activations, and loss", "Mini-batch training with metrics", "Hyperparameter experiments and model save/load"],
-                tech: "Python, NumPy, pandas, scikit-learn, Matplotlib, Jupyter Notebook, pickle",
-                github: "https://github.com/sbimasena/Feedforward-Neural-Network_MajangLu"
-            },
-            proj17: {
-                title: "NIMONS360 - FAMILY MONITORING APP",
-                desc: "Developed an Android app for family location tracking, communication, and livestreaming.",
-                features: ["Real-time GPS tracking with WebSocket", "JWT auth and encrypted storage", "Maps, Room persistence, and LiveKit"],
-                tech: "Kotlin, Android SDK, Jetpack Compose, MVVM, Retrofit, Room, Hilt, LiveKit",
-                github: "https://github.com/Labpro-22/ms1-k01-k02"
-            },
-            // Papers Section Data
-            paper1: {
-                title: "GENETIC VARIATION DETECTION",
-                desc: "An analysis of combinatorics and parallel processing implementation for detecting genetic variations in large populations.",
-                features: ["Combinatorial Analysis", "Graph Theory Application", "Parallel Processing", "Genomic Data Scaling"],
-                tech: "Combinatorics, Graph Theory, Genomic Algorithms",
-                paperLink: "https://informatika.stei.itb.ac.id/~rinaldi.munir/Matdis/2024-2025/Makalah/Makalah-IF1220-Matdis-2024%20(166).pdf" // Makalah-IF1220-Matdis-2024
-            },
-            paper2: {
-                title: "EIGENVALUES & GUITAR TIMBRE",
-                desc: "A mathematical study on the relationship between eigenvalues and timbral characteristics (tone color) of acoustic guitars.",
-                features: ["Vibration Analysis", "Modal Coupling", "Spectral Content", "Acoustic Guitar Design Optimization"],
-                tech: "Linear Algebra, Eigenvalues, Vibration Physics",
-                paperLink: "https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2024-2025/Makalah/Makalah-IF2123-Algeo-2024%20(52).pdf" // Makalah-IF2123-Algeo-2024
-            },
-            paper3: {
-                title: "GREEDY DAILY SCHEDULER",
-                desc: "A Greedy algorithm approach for personal daily task scheduling automation, considering priorities and time constraints.",
-                features: ["Hybrid Heuristic Formula", "Dynamic Decision Scoring", "Task Filtering Mechanism", "Productivity Optimization"],
-                tech: "Greedy Algorithm, Heuristics, Management Theory",
-                paperLink: "https://informatika.stei.itb.ac.id/~rinaldi.munir/Stmik/2024-2025/Makalah2025/Makalah-IF2211-Strategi-Algoritma-2025%20(126).pdf" // Makalah-IF2211-Strategi-Algoritma-2025
-            },
-            paper4: {
-                title: "SIMPLE ELECTRIC GENERATOR (RBL)",
-                desc: "A research report on the construction of a simple electric generator based on Faraday's and Lenz's laws for physics education.",
-                features: ["Electromagnetic Induction", "Faraday's Law", "Lenz's Law", "Experimental Data Calculation"],
-                tech: "Electromagnetism, Physics Modeling, Data Calculation",
-                paperLink: "https://drive.google.com/file/d/1u3-_bupaLDPMQi3ra62wDxxG5w_usj9D/view?usp=sharing" // Makalah_RBL_K28_08
-            }
-        };
+  <div class="tools">
+    <button type="button" id="light">Night</button>
+    <button type="button" id="view">Simple view</button>
+  </div>
 
-        function openModal(id) {    
-            const data = projectData[id];
-            document.getElementById('modal-title').innerText = data.title;
-            document.getElementById('modal-body').className = 'modal-body';
-            document.getElementById('modal-footer').className = 'modal-footer';
-            document.getElementById('modal-body').innerHTML = `
-                <p>${data.desc}</p>
-                <h3>Key Responsibilities/Features</h3>
-                <ul>${data.features.map(f => `<li>${f}</li>`).join('')}</ul>
-                <h3>Core Stack</h3>
-                <p>${data.tech}</p>
-            `;
-            
-            let footerHtml = '';
-            
-            const isPaper = id.startsWith('paper');
-            const isProject = id.startsWith('proj');
-            
-            if(isPaper && data.paperLink) {
-                footerHtml += `<a href="${data.paperLink}" target="_blank" class="link-btn btn-red">READ PAPER</a>`;
-            } else if(isProject && data.github) {
-                footerHtml += `<a href="${data.github}" target="_blank" class="link-btn btn-github">VIEW ON GITHUB</a>`;
-            }
-            
-            footerHtml += `<a href="#" onclick="closeModal(); return false;" class="link-btn btn-gray">CLOSE</a>`;
-            
-            document.getElementById('modal-footer').innerHTML = footerHtml;
-            document.getElementById('modal').style.display = 'block';
-        }
+  <div class="turn" role="group" aria-label="Turn the room">
+    <button type="button" data-dir="-1" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l5-5M4 9l5 5"/></svg></button>
+    <span>Turn the room</span>
+    <button type="button" data-dir="1" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9H10a6 6 0 0 0 0 12h3M20 9l-5-5M20 9l-5 5"/></svg></button>
+  </div>
+  <button type="button" id="leave">Back to the room</button>
 
-        function closeModal() {
-            document.getElementById('modal').style.display = 'none';
-        }
+  <main>
+    <section id="about" class="sheet" aria-labelledby="about-h">
+      <a class="close" href="#room" aria-label="Close and go back to the room">Close</a>
+      <h2 id="about-h" tabindex="-1">Hi, I’m Indah</h2>
+      <img class="portrait" src="assets/img/indah.webp" alt="Indah sitting on a campus ledge in a green jacket, smiling" width="720" height="900" loading="lazy">
+      <p class="lead">I study Informatics at Institut Teknologi Bandung and want to use technology for things that do some social good.</p>
+      <p>Right now I’m most interested in cyber security and DevOps. Outside of code I lead student teams, from graduation committees to mentor programs.</p>
+      <dl class="facts"><div><dt>Studying</dt><dd>Informatics Engineering, ITB, since 2023</dd></div><div><dt>GPA</dt><dd>3.56 / 4.00</dd></div><div><dt>Based in</dt><dd>Bandung, Indonesia</dd></div></dl>
+      <h3>What I work with</h3>
+      <dl class="skills"><div><dt>Languages</dt><dd>Python, Java, C/C++, TypeScript, JavaScript, Go, Kotlin, SQL, Bash, Assembly</dd></div><div><dt>Web and mobile</dt><dd>Next.js, React, Node.js, TailwindCSS, Flask, Android SDK, Jetpack Compose</dd></div><div><dt>Data and AI</dt><dd>NumPy, pandas, scikit-learn, Matplotlib, neural networks, SVM</dd></div><div><dt>Infrastructure</dt><dd>PostgreSQL, MySQL, Docker, Git, REST, WebSocket, JWT</dd></div></dl>
+      <p class="actions"><a class="btn" href="#contact">Get in touch</a> <a class="btn ghost" href="#projects">See my projects</a></p>
+    </section>
+    <section id="projects" class="sheet" aria-labelledby="projects-h">
+      <a class="close" href="#room" aria-label="Close and go back to the room">Close</a>
+      <h2 id="projects-h" tabindex="-1">Projects</h2>
+      <p class="lead">What I can do, and the work that shows it.</p>
+      <div class="cans">
+        <article class="can" data-can="web">
+          <div class="hold">
+            <div class="thing" aria-hidden="true"><img src="assets/img/can-web.webp" alt="" width="560" height="560" loading="lazy"><canvas></canvas></div>
+            <div class="say">
+              <h3>Web and mobile apps</h3>
+              <p>Interfaces, APIs and databases that stay in sync while people use them.</p>
+              <ul>
+                <li><a href="#p-nimonspedia"><b>Nimonspedia</b><span>Bidding and chat over WebSocket, sessions in Redis</span></a></li>
+                <li><a href="#p-nimons360"><b>Nimons360</b><span>Android app with live location and video</span></a></li>
+                <li><a href="#p-bidbunny"><b>BidBunny</b><span>Real-time auctions on Next.js and PostgreSQL</span></a></li>
+                <li><a href="#p-intern-1"><b>Internship</b><span>Two apps, details coming soon</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="can" data-can="systems">
+          <div class="hold">
+            <div class="thing" aria-hidden="true"><img src="assets/img/can-systems.webp" alt="" width="560" height="560" loading="lazy"><canvas></canvas></div>
+            <div class="say">
+              <h3>Systems and networks</h3>
+              <p>Software close to the machine, from the bootloader up to the network.</p>
+              <ul>
+                <li><a href="#p-luma-os"><b>Luma_OSjang</b><span>32-bit operating system with an EXT2 filesystem</span></a></li>
+                <li><a href="#p-tcp"><b>TCP-like transport layer</b><span>Reliable delivery built on top of UDP</span></a></li>
+                <li><a href="#p-pascal"><b>Indonesian Pascal compiler</b><span>From lexer to syntax tree</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="can" data-can="security">
+          <div class="hold">
+            <div class="thing" aria-hidden="true"><img src="assets/img/can-security.webp" alt="" width="560" height="560" loading="lazy"><canvas></canvas></div>
+            <div class="say">
+              <h3>Security</h3>
+              <p>Keeping data private, access limited and messages intact.</p>
+              <ul>
+                <li><a href="#p-nimons360"><b>Nimons360</b><span>JWT login and encrypted storage on the phone</span></a></li>
+                <li><a href="#p-owca"><b>O.W.C.A. Logistics</b><span>Role-based access control</span></a></li>
+                <li><a href="#p-tcp"><b>TCP-like transport layer</b><span>Checksums that catch corrupted packets</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="can" data-can="data">
+          <div class="hold">
+            <div class="thing" aria-hidden="true"><img src="assets/img/can-data.webp" alt="" width="560" height="560" loading="lazy"><canvas></canvas></div>
+            <div class="say">
+              <h3>Data and AI</h3>
+              <p>Cleaning data, training models and checking that they hold up.</p>
+              <ul>
+                <li><a href="#p-student-predictor"><b>AI Student Predictor</b><span>3,096 records, first on the class Kaggle leaderboard</span></a></li>
+                <li><a href="#p-ffnn"><b>Neural network from scratch</b><span>Layers, loss and training written in NumPy</span></a></li>
+                <li><a href="#p-ats"><b>Applicant Tracking System</b><span>Text extraction and search across CVs</span></a></li>
+                <li><a href="#p-data-analysis"><b>Data analysis project</b><span>Details coming soon</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="can" data-can="algo">
+          <div class="hold">
+            <div class="thing" aria-hidden="true"><img src="assets/img/can-algo.webp" alt="" width="560" height="560" loading="lazy"><canvas></canvas></div>
+            <div class="say">
+              <h3>Algorithms</h3>
+              <p>Choosing the right search, then making it fast.</p>
+              <ul>
+                <li><a href="#p-minekrep"><b>Minekrep</b><span>Multithreaded BFS and DFS</span></a></li>
+                <li><a href="#p-scheduler"><b>Local search scheduler</b><span>Genetic algorithm and simulated annealing</span></a></li>
+                <li><a href="#p-quadtree"><b>Quadtree compression</b><span>Images split into ever smaller blocks</span></a></li>
+                <li><a href="#p-poposhiroyo"><b>PopoShiroyo</b><span>Greedy robots that fight for you</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="all">All projects</h3>
+      <div class="filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="web" aria-pressed="false">Web and mobile</button><button type="button" data-f="systems" aria-pressed="false">Systems</button><button type="button" data-f="security" aria-pressed="false">Security</button><button type="button" data-f="data" aria-pressed="false">Data and AI</button><button type="button" data-f="algo" aria-pressed="false">Algorithms</button>
+      </div>
+      <div class="projects">
+        <details id="p-student-predictor" data-tags="data">
+          <summary><b>AI Student Predictor</b><span>Classification model</span></summary>
+          <div class="body">
+            <img src="assets/img/student-predictor.webp" alt="Class Kaggle leaderboard with team katakefasangkabaik in first place" width="900" height="521" loading="lazy">
+            <p>Predicts whether a student will drop out, stay enrolled or graduate. Our team finished first on the class Kaggle leaderboard.</p>
+            <ul><li>SVM, logistic regression and a C4.5 decision tree</li><li>5-fold cross-validation on 3,096 student records</li><li>Feature engineering and class-weight balancing</li></ul>
+            <p class="stack">Python</p>
+            <a class="more" href="https://github.com/indahtangdililing/tubes2-ai-katakefasangkabaik" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-luma-os" data-tags="systems security">
+          <summary><b>Luma_OSjang</b><span>Custom operating system</span></summary>
+          <div class="body">
+            <p>A 32-bit operating system written from the bootloader up.</p>
+            <ul><li>Protected-mode boot, interrupt handling and keyboard driver</li><li>Block-based EXT2 filesystem on a 4 MB disk image</li><li>Memory paging and context switching</li></ul>
+            <p class="stack">C, Assembly, Shell</p>
+            <a class="more" href="https://github.com/indahtangdililing/Luma_OSjang" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-bidbunny" data-tags="web">
+          <summary><b>BidBunny</b><span>Auction platform</span></summary>
+          <div class="body">
+            <img src="assets/img/bidbunny.webp" alt="BidBunny event page listing two motorcycle auctions" width="900" height="514" loading="lazy">
+            <p>An online auction house where bids land in real time.</p>
+            <ul><li>Real-time bidding</li><li>User authentication</li><li>Responsive interface</li></ul>
+            <p class="stack">Next.js, TypeScript, PostgreSQL, TailwindCSS</p>
+            <a class="more" href="#contact">Private repo. Ask me for a walkthrough</a>
+          </div>
+        </details>
+        <details id="p-nimons360" data-tags="web security">
+          <summary><b>Nimons360</b><span>Family monitoring app</span></summary>
+          <div class="body">
+            <p>An Android app that lets a family share location, messages and live video.</p>
+            <ul><li>GPS tracking over WebSocket, with offline maps</li><li>JWT auth and encrypted on-device storage</li><li>Livestreaming through LiveKit</li></ul>
+            <p class="stack">Kotlin, Jetpack Compose, Room, Hilt, Retrofit, LiveKit</p>
+            <a class="more" href="#contact">Private repo. Ask me for a walkthrough</a>
+          </div>
+        </details>
+        <details id="p-tcp" data-tags="systems security">
+          <summary><b>TCP-like transport layer</b><span>Network protocol</span></summary>
+          <div class="body">
+            <p>Reliable delivery built on top of UDP, handshake included.</p>
+            <ul><li>3-way handshake and orderly termination</li><li>4-frame sliding window with timeout recovery</li><li>16-bit checksums to catch corrupted packets</li></ul>
+            <p class="stack">Python, socket, threading</p>
+            <a class="more" href="#contact">Private repo. Ask me for a walkthrough</a>
+          </div>
+        </details>
+        <details id="p-nimonspedia" data-tags="web">
+          <summary><b>Nimonspedia</b><span>Marketplace</span></summary>
+          <div class="body">
+            <p>A marketplace with live auctions and chat.</p>
+            <ul><li>Bidding and chat over WebSocket</li><li>Session handling with Redis</li><li>Responsive interface</li></ul>
+            <p class="stack">React (Vite), Node.js, PHP, Redis</p>
+            <a class="more" href="#contact">Private repo. Ask me for a walkthrough</a>
+          </div>
+        </details>
+        <details id="p-owca" data-tags="systems security">
+          <summary><b>O.W.C.A. Logistics</b><span>Logistics system</span></summary>
+          <div class="body">
+            <p>A desktop app for managing shipments and couriers.</p>
+            <ul><li>Plugin architecture for adding features at runtime</li><li>Role-based access control</li><li>Shipment tracking</li></ul>
+            <p class="stack">Java, JavaFX, Maven, JSON</p>
+            <a class="more" href="#contact">Private repo. Ask me for a walkthrough</a>
+          </div>
+        </details>
+        <details id="p-ats" data-tags="data algo">
+          <summary><b>Applicant Tracking System</b><span>CV screening</span></summary>
+          <div class="body">
+            <p>Finds the right candidates by searching inside their CVs.</p>
+            <ul><li>Knuth-Morris-Pratt and Boyer-Moore matching</li><li>Fuzzy search</li><li>Text extraction from PDFs</li></ul>
+            <p class="stack">Python, Flask, MySQL</p>
+            <a class="more" href="https://github.com/indahtangdililing/Tubes3_string-mancing" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-ffnn" data-tags="data">
+          <summary><b>Neural network from scratch</b><span>Student placement predictor</span></summary>
+          <div class="body">
+            <p>A feedforward neural network built with NumPy, reaching 75% accuracy.</p>
+            <ul><li>Hand-written layers, activations and loss</li><li>Mini-batch training with metrics</li><li>Hyperparameter experiments</li></ul>
+            <p class="stack">Python, NumPy, pandas, scikit-learn</p>
+            <a class="more" href="https://github.com/sbimasena/Feedforward-Neural-Network_MajangLu" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-pascal" data-tags="systems">
+          <summary><b>Indonesian Pascal compiler</b><span>Compiler</span></summary>
+          <div class="body">
+            <p>A Pascal-S compiler whose keywords are in Indonesian.</p>
+            <ul><li>DFA-based lexer</li><li>Syntax and semantic analysis</li><li>Abstract syntax tree</li></ul>
+            <p class="stack">Python</p>
+            <a class="more" href="https://github.com/indahtangdililing/NTT-Tubes-IF2224" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-minekrep" data-tags="web algo">
+          <summary><b>Minekrep</b><span>Recipe finder</span></summary>
+          <div class="body">
+            <p>Finds how to make any element in Little Alchemy 2.</p>
+            <ul><li>Multithreaded BFS and DFS</li><li>Web scraping</li><li>Runs in Docker</li></ul>
+            <p class="stack">Go, React, Node.js, Docker</p>
+            <a class="more" href="https://github.com/indahtangdililing/Tubes2_Minekrep" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-scheduler" data-tags="algo data">
+          <summary><b>Local search scheduler</b><span>Course timetabling</span></summary>
+          <div class="body">
+            <p>Builds a university timetable with as few clashes as possible.</p>
+            <ul><li>Genetic algorithm</li><li>Simulated annealing</li><li>Hill climbing</li></ul>
+            <p class="stack">Python</p>
+            <a class="more" href="https://github.com/indahtangdililing/Tubes1AI-noname" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-quadtree" data-tags="algo">
+          <summary><b>Quadtree compression</b><span>Image compressor</span></summary>
+          <div class="body">
+            <p>Shrinks images by splitting them into ever smaller blocks.</p>
+            <ul><li>Quadtree compression</li><li>GIF export of the process</li></ul>
+            <p class="stack">Java</p>
+            <a class="more" href="https://github.com/indahtangdililing/Tucil2_13523047_13523139" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-poposhiroyo" data-tags="algo">
+          <summary><b>PopoShiroyo</b><span>Robot battle</span></summary>
+          <div class="body">
+            <p>Greedy bots that fight in Robocode Tank Royale.</p>
+            <ul><li>Enemy tracking</li><li>Spiral and zig-zag movement</li></ul>
+            <p class="stack">Java</p>
+            <a class="more" href="https://github.com/indahtangdililing/Tubes1_PopoShiroyo" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <details id="p-purry" data-tags="algo">
+          <summary><b>Purry Leveling</b><span>RPG game</span></summary>
+          <div class="body">
+            <p>A turn-based dungeon RPG.</p>
+            <ul><li>Character classes and inventory</li><li>Randomised dungeons</li></ul>
+            <p class="stack">C++</p>
+            <a class="more" href="#contact">Private repo. Ask me for a walkthrough</a>
+          </div>
+        </details>
+        <details id="p-iq" data-tags="algo">
+          <summary><b>IQ Puzzle Pro solver</b><span>Puzzle solver</span></summary>
+          <div class="body">
+            <p>Solves the IQ Puzzle Pro board game by brute force.</p>
+            <ul><li>Custom board shapes</li><li>Exports the solution</li></ul>
+            <p class="stack">Java</p>
+            <a class="more" href="https://github.com/indahtangdililing/Tucil1_13523047" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+        </details>
+        <!-- Waiting for details: replace the title, the short description and the text, then remove class="soon".
+             Any project above shows the full pattern: text, list, stack and link. -->
+        <details id="p-intern-1" class="soon" data-tags="web">
+          <summary><b>Internship app 1</b><span>Details coming soon</span></summary>
+          <div class="body">
+            <p>The first of two apps I built during my internship.</p>
+          </div>
+        </details>
+        <details id="p-intern-2" class="soon" data-tags="web">
+          <summary><b>Internship app 2</b><span>Details coming soon</span></summary>
+          <div class="body">
+            <p>The second app from the same internship.</p>
+          </div>
+        </details>
+        <details id="p-web-ongoing" class="soon" data-tags="web">
+          <summary><b>Web development project</b><span>In progress</span></summary>
+          <div class="body">
+            <p>I’m building this one now.</p>
+          </div>
+        </details>
+        <details id="p-data-analysis" class="soon" data-tags="data">
+          <summary><b>Data analysis project</b><span>Details coming soon</span></summary>
+          <div class="body">
+            <p>A write-up of the data, the questions and the findings will go here.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="papers" class="sheet" aria-labelledby="papers-h">
+      <a class="close" href="#room" aria-label="Close and go back to the room">Close</a>
+      <h2 id="papers-h" tabindex="-1">Papers</h2>
+      <p class="lead">Coursework where the maths got interesting.</p>
+      <img class="prop" src="assets/img/obj-guitar.webp" alt="" width="291" height="760" loading="lazy">
+      <ul class="papers">
+        <li><a href="https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2024-2025/Makalah/Makalah-IF2123-Algeo-2024%20(52).pdf" target="_blank" rel="noopener">
+          <img src="assets/img/paper2.webp" alt="" width="420" height="573" loading="lazy">
+          <span><b>Eigenvalues and guitar timbre</b>What linear algebra says about why one acoustic guitar sounds different from another.<small>Linear algebra, vibration physics</small></span></a></li>
+        <li><a href="https://informatika.stei.itb.ac.id/~rinaldi.munir/Matdis/2024-2025/Makalah/Makalah-IF1220-Matdis-2024%20(166).pdf" target="_blank" rel="noopener">
+          <img src="assets/img/paper1.webp" alt="" width="420" height="550" loading="lazy">
+          <span><b>Genetic variation detection</b>Using combinatorics and parallel processing to spot genetic variation in large populations.<small>Combinatorics, graph theory</small></span></a></li>
+        <li><a href="https://informatika.stei.itb.ac.id/~rinaldi.munir/Stmik/2024-2025/Makalah2025/Makalah-IF2211-Strategi-Algoritma-2025%20(126).pdf" target="_blank" rel="noopener">
+          <img src="assets/img/paper3.webp" alt="" width="420" height="540" loading="lazy">
+          <span><b>Greedy daily scheduler</b>Planning a day automatically by weighing priorities against time.<small>Greedy algorithms, heuristics</small></span></a></li>
+        <li><a href="https://drive.google.com/file/d/1u3-_bupaLDPMQi3ra62wDxxG5w_usj9D/view?usp=sharing" target="_blank" rel="noopener">
+          <img src="assets/img/paper4.webp" alt="" width="420" height="577" loading="lazy">
+          <span><b>A simple electric generator</b>Building a small generator from Faraday’s and Lenz’s laws, then measuring it.<small>Electromagnetism</small></span></a></li>
+      </ul>
+    </section>
+    <section id="experience" class="sheet" aria-labelledby="experience-h">
+      <a class="close" href="#room" aria-label="Close and go back to the room">Close</a>
+      <h2 id="experience-h" tabindex="-1">Experience</h2>
+      <p class="lead">Leading people is the other half of what I do.</p>
+      <ol class="xp">
+        <!-- Waiting for details: dates, role, company and what the two apps do -->
+        <li class="soon"><time>Dates coming soon</time><b>Internship</b><span>Company coming soon</span><p>Built <a href="#p-intern-1">two apps</a>.</p></li>
+        <li><time>Jul 2025 - Apr 2026</time><b>Deputy Minister of Work Accountability</b><span>Kabinet KM ITB</span><p>Audited the OKRs of programs across every ministry in the cabinet.</p></li>
+        <li><time>Apr 2025 - Mar 2026</time><b>Deputy Head of Welfare</b><span>HMIF ITB</span><p>Helped manage 30+ staff and interns working on student wellbeing.</p></li>
+        <li><time>Sep 2025</time><b>Speaker, HMIF Leadership Class</b><span>HMIF ITB</span><p>Spoke to 100+ people about leadership and running events.</p></li>
+        <li><time>May - Aug 2025</time><b>Chairman, Sekolah Perangkat Mentor</b><span>OSKM ITB 2025</span><p>Led the leadership program for 70+ orientation mentors and designed its curriculum.</p></li>
+        <li><time>Feb - Apr 2025</time><b>Chairman, April graduation</b><span>HMIF ITB</span><p>Led a committee of 100+ through planning, budget and the day itself.</p></li>
+        <li><time>Dec 2024 - Jan 2025</time><b>Head of Mentors</b><span>STEI-K ITB 2024</span><p>Coordinated 50+ mentors guiding 300+ new students.</p></li>
+      </ol>
+    </section>
+    <section id="cv" class="sheet" aria-labelledby="cv-h">
+      <a class="close" href="#room" aria-label="Close and go back to the room">Close</a>
+      <h2 id="cv-h" tabindex="-1">My CV</h2>
+      <p class="lead">Three versions, so you can read the one that fits the role.</p>
+      <ul class="cvs">
+        <li><a href="cv/CV_Indah_SoftEng_May2026.pdf" download><b>Software engineering</b><span>Download PDF</span></a></li>
+        <li><a href="cv/CV_Indah_CSec_May2026.pdf" download><b>Cyber security</b><span>Download PDF</span></a></li>
+        <li><a href="cv/CV_Indah_Data_May2026.pdf" download><b>Data</b><span>Download PDF</span></a></li>
+      </ul>
+    </section>
+    <section id="contact" class="sheet" aria-labelledby="contact-h">
+      <a class="close" href="#room" aria-label="Close and go back to the room">Close</a>
+      <h2 id="contact-h" tabindex="-1">Let’s work together</h2>
+      <p class="lead">Have a project, a role or a team that needs one more person? Tell me about it.</p>
+      <p class="actions"><a class="btn" href="mailto:indahtangdililing@gmail.com?subject=Let%27s%20work%20together">Email me</a> <a class="btn ghost" href="https://wa.me/6281295694097" target="_blank" rel="noopener">WhatsApp</a></p>
+      <ul class="links">
+        <li><span>Email</span><a href="mailto:indahtangdililing@gmail.com">indahtangdililing@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/indah-tangdililing-7689731b4/" target="_blank" rel="noopener">Indah Novita Tangdililing</a></li>
+        <li><span>GitHub</span><a href="https://github.com/indahtangdililing" target="_blank" rel="noopener">@indahtangdililing</a></li>
+        <li><span>Instagram</span><a href="https://instagram.com/indahtangdililing" target="_blank" rel="noopener">@indahtangdililing</a></li>
+        <li><span>Teams</span><a href="https://teams.microsoft.com/l/chat/0/0?users=13523047@mahasiswa.itb.ac.id" target="_blank" rel="noopener">13523047@mahasiswa.itb.ac.id</a></li>
+      </ul>
+      <img class="prop" src="assets/img/obj-plush.webp" alt="" width="882" height="303" loading="lazy">
+    </section>
+  </main>
 
-        window.onclick = function(event) {
-            if (event.target == document.getElementById('modal')) closeModal();
-        }
+  <p id="found" hidden></p>
+  <div id="toast" role="status"></div>
 
-        function setActive(element) {
-            const items = document.querySelectorAll('.nav-item');
-            items.forEach(item => item.classList.remove('active'));
-            element.classList.add('active');
-        }
-
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if(href.startsWith('#') && href !== '#') {
-                    e.preventDefault();
-                    const target = document.querySelector(href);
-                    if(target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                }
-            });
-        });
-
-        const sections = document.querySelectorAll('section[id], main[id]');
-        const navItems = document.querySelectorAll('.nav-item');
-        
-        const observerOptions = {
-            root: null,
-            rootMargin: '-100px 0px -50% 0px',
-            threshold: 0
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const sectionId = entry.target.id;
-                    navItems.forEach(item => {
-                        item.classList.remove('active');
-                        const href = item.getAttribute('href');
-                        
-                        // Match sections
-                        if (href === '#' + sectionId || 
-                            (href === '#' && sectionId === 'home')) {
-                            item.classList.add('active');
-                        }
-                    });
-                }
-            });
-        }, observerOptions);
-        
-        sections.forEach(section => observer.observe(section));
-
-        function openProfileModal() {
-            document.getElementById('modal-title').innerText = 'PROFILE INFO';
-            document.getElementById('modal-body').className = 'profile-modal-body';
-            document.getElementById('modal-footer').className = 'modal-footer profile-actions';
-            document.getElementById('modal-body').innerHTML = `
-                <img src="images/trial1.png" alt="Indah Novita Tangdililing" class="profile-photo">
-                <h2 style="font-family: 'Bebas Neue', cursive; color: var(--n-red); font-size: 2rem; margin: 10px 0;">INDAH NOVITA TANGDILILING</h2>
-                <p style="color: #aaa; font-size: 1rem; margin-bottom: 20px;">Informatics Student | Tech Enthusiast</p>
-                
-                <div class="profile-info-grid">
-                    <div class="info-item">
-                        <h4>Currently studying</h4>
-                        <p>Institut Teknologi Bandung (ITB)</p>
-                    </div>
-                    <div class="info-item">
-                        <h4>Major</h4>
-                        <p>Informatics Engineering</p>
-                    </div>
-                    <div class="info-item">
-                        <h4>GPA</h4>
-                        <p>3.56 / 4.00</p>
-                    </div>
-                    <div class="info-item">
-                        <h4>Skills</h4>
-                        <div class="skills-grid">
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">TypeScript</span>
-                            <span class="skill-tag">React.js</span>
-                            <span class="skill-tag">Next.js</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Java</span>
-                            <span class="skill-tag">C++</span>
-                            <span class="skill-tag">PostgreSQL</span>
-                            <span class="skill-tag">TailwindCSS</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            document.getElementById('modal-footer').innerHTML = `
-                <a href="#contacts" onclick="closeModal(); scrollToContacts(); return false;" class="link-btn btn-red">CONTACTS</a>
-                <a href="#" onclick="closeModal(); return false;" class="link-btn btn-gray">CLOSE</a>
-            `;
-            
-            document.getElementById('modal').style.display = 'block';
-        }
-
-        function openCvModal() {
-            const cvOptions = [
-                {
-                    title: 'CYBERSEC CV',
-                    file: 'cv/CV_Indah_CSec_May2026.pdf'
-                },
-                {
-                    title: 'SOFTENG CV',
-                    file: 'cv/CV_Indah_SoftEng_May2026.pdf'
-                },
-                {
-                    title: 'DATA CV',
-                    file: 'cv/CV_Indah_Data_May2026.pdf'
-                }
-            ];
-
-            document.getElementById('modal-title').innerText = 'DOWNLOAD CV';
-            document.getElementById('modal-body').className = 'cv-modal-body';
-            document.getElementById('modal-footer').className = 'modal-footer';
-            document.getElementById('modal-body').innerHTML = `
-                
-                <div class="cv-options">
-                    ${cvOptions.map(option => `
-                        <a href="${option.file}" download class="cv-option">
-                            <strong>${option.title}</strong>
-                            <small>PDF</small>
-                        </a>
-                    `).join('')}
-                </div>
-            `;
-
-            document.getElementById('modal-footer').innerHTML = `
-                <a href="#" onclick="closeModal(); return false;" class="link-btn btn-gray">CLOSE</a>
-            `;
-
-            document.getElementById('modal').style.display = 'block';
-        }
-
-        function scrollToContacts() {
-            const contactsSection = document.getElementById('contacts');
-            if(contactsSection) {
-                contactsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-        function populateTopCards() {
-            // Populate Top Projects
-            const topProjectsContainer = document.getElementById('top-projects-container');
-            topProjectIds.forEach((id, index) => {
-                const data = projectData[id];
-                if (data) {
-                    const topCard = document.createElement('div');
-                    topCard.className = 'top-card';
-                    topCard.setAttribute('data-project', id);
-                    topCard.onclick = () => openModal(id);
-                    topCard.innerHTML = `
-                        <div class="top-card-number">${index + 1}</div>
-                        <div class="top-card-content">
-                            <h4>${data.title}</h4>
-                            <p>${data.tech}</p>
-                        </div>
-                    `;
-                    topProjectsContainer.appendChild(topCard);
-                }
-            });
-            
-            // Populate Top Papers
-            const topPapersContainer = document.getElementById('top-papers-container');
-            topPaperIds.forEach((id, index) => {
-                const data = projectData[id];
-                if (data) {
-                    const topCard = document.createElement('div');
-                    topCard.className = 'top-card';
-                    topCard.setAttribute('data-paper', id);
-                    topCard.onclick = () => openModal(id);
-                    topCard.innerHTML = `
-                        <div class="top-card-number">${index + 1}</div>
-                        <div class="top-card-content">
-                            <h4>${data.title}</h4>
-                            <p>${data.tech}</p>
-                        </div>
-                    `;
-                    topPapersContainer.appendChild(topCard);
-                }
-            });
-        }
-        
-        function populateCards() {  
-            // Populate All Projects
-            const allProjectsContainer = document.getElementById('all-projects-container');
-            allProjectIds.forEach(id => {
-                const data = projectData[id];
-                if (data) {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.setAttribute('data-project', id);
-                    card.onclick = () => openModal(id);
-                    card.innerHTML = `
-                        <div>
-                            <h4>${data.title}</h4>
-                            <p>${data.tech}</p>
-                        </div>
-                    `;
-                    allProjectsContainer.appendChild(card);
-                }
-            });
-            
-            // Populate All Papers
-            allPaperIds.forEach(id => {
-                const data = projectData[id]; 
-                const cardElement = document.getElementById(id);
-
-                if (data && cardElement) {
-                    cardElement.setAttribute('data-paper', id);
-                    cardElement.innerHTML = `
-                        <div>
-                            <h4>${data.title}</h4>
-                            <p>${data.tech}</p> 
-                        </div>
-                    `;
-                }
-            });
-        }
-
-        window.onload = function() {
-            populateTopCards();
-            populateCards();
-        };
-    </script>
+  <dialog id="term" aria-label="Luma_OSjang terminal">
+    <div id="term-out" aria-live="polite"></div>
+    <form method="dialog"><label for="term-in">indah@luma:~$</label><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+    <button type="button" id="term-x">Shut down</button>
+  </dialog>
 </body>
 </html>
