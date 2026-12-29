@@ -1,0 +1,35 @@
+// Cards that grow out of the thing you picked: papers, email, and the hidden terminal.
+import { h, link, img, torn } from './dom.js';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const papers = D => [h('h2', {}, 'Papers'), h('div', { class: 'pages' }, D.papers.map(p => h('article', {}, img(p.image) || h('div', { class: 'sheet', 'aria-hidden': 'true' }, p.title), h('div', {}, h('h3', {}, p.title), h('p', {}, p.detail), h('p', { class: 'quiet' }, p.topic), link(p.link, 'Read the paper')))))];
+function phone(D) {
+  const to = D.contact.find(c => /^mailto:/.test(c.link))?.link.slice(7).split('?')[0] || '', name = h('input', { id: 'm-name', autocomplete: 'name' }), email = h('input', { id: 'm-email', type: 'email', autocomplete: 'email', required: true }), text = h('textarea', { id: 'm-text', rows: 5, required: true }), trap = h('input', { name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', class: 'sr' }), why = h('p', { role: 'alert', class: 'why' }), go = h('button', { class: 'btn' }, h('span', {}, 'Send'));
+  const say = (t, el) => { why.replaceChildren(...[].concat(t)); el?.focus(); };
+  const form = h('form', { novalidate: true, onsubmit: async e => {
+    e.preventDefault(); if (go.disabled) return; if (!email.checkValidity()) return say('Please check your email address, so I can write back.', email); if (!text.value.trim()) return say('Write a message first.', text);
+    go.disabled = true; go.firstChild.textContent = 'Sending'; say(''); let r = null, a = {}; try { r = await fetch('/api/site?do=mail', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: name.value, email: email.value, message: text.value, website: trap.value }) }); a = await r.json(); } catch { /* offline or no server: the way around is offered below */ }
+    if (r?.ok) { const done = h('div', { class: 'done', role: 'status', tabindex: '-1' }, h('h3', {}, 'Your message is on its way.'), h('p', {}, `Thank you${name.value.trim() ? `, ${name.value.trim()}` : ''}. I’ll write back to ${email.value.trim()}.`)); if (!still) await form.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-46px) scale(.94)' }], { duration: 380, easing: 'ease-in' }).finished; form.replaceWith(done); done.focus(); if (!still) done.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' }); return; }
+    go.disabled = false; go.firstChild.textContent = 'Send'; if (a.error && a.error !== 'off') return say(a.error); say(['It could not be sent from here. ', h('a', { target: '_blank', rel: 'noopener', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent('Hello from your portfolio')}&body=${encodeURIComponent(text.value.trim())}` }, 'Send it with Gmail'), ' instead, your message is already in there.']);
+  } }, h('p', { class: 'to' }, h('span', {}, 'To'), h('b', {}, to)), h('label', { for: 'm-name' }, 'Your name'), name, h('label', { for: 'm-email' }, 'Your email'), email, h('label', { for: 'm-text' }, 'Message'), text, trap, why, go);
+  return [h('h2', {}, 'Send an email'), form];
+}
+function pc(D, { go }) {
+  const out = h('div', { class: 'out', 'aria-live': 'polite' }), input = h('input', { id: 'term-in', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }), print = s => { out.append(s + '\n'); out.scrollTop = out.scrollHeight; }, rooms = { about: 'mirror', projects: 'projects', work: 'experience', skills: 'closet', papers: 'papers', books: 'books', contact: 'contact', email: 'phone' };
+  const cmd = { help: () => `whoami    who lives here\nls        list projects\nopen X    open ${Object.keys(rooms).join(', ')}\nhire      the important one\nclear     wipe the screen\nexit      shut down`, whoami: () => `${D.profile.name}, Informatics student at ITB, Bandung.`, ls: () => D.projects.map(p => p.name).join('\n'), open: x => { if (!Object.hasOwn(rooms, x || '')) return `open: no such place: ${x || '(nothing)'}`; shut(() => go(rooms[x])); }, hire: () => cmd.open('email'), clear: () => { out.textContent = ''; }, exit: () => { shut(); } };
+  print('Luma_OSjang, 32-bit\nLoading kernel... ok\nMounting EXT2... ok\n\nType help to see what you can do.\n');
+  return [h('h2', { class: 'sr' }, 'Luma_OSjang terminal'), out, h('form', { onsubmit: e => { e.preventDefault(); const l = input.value.trim(); input.value = ''; if (!l) return; print(`indah@luma:~$ ${l}`); const [c, a] = l.toLowerCase().replace(/^sudo\s+/, '').split(/\s+/), r = Object.hasOwn(cmd, c) ? cmd[c](a) : `${c}: command not found. Try help.`; if (r) print(r + '\n'); } }, h('label', { for: 'term-in' }, 'indah@luma:~$'), input)];
+}
+const VIEWS = { papers, phone, pc }, box = h('dialog', { id: 'panel' }), body = h('div', { class: 'body' }); let gone = null, from = null, closing = false;
+box.append(h('button', { type: 'button', class: 'close', onclick: () => shut() }, h('span', {}, 'Close')), body);
+box.addEventListener('click', e => { if (e.target === box) shut(); }); box.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+const small = () => { const b = box.getBoundingClientRect(); if (!from) return 'translateY(28px) scale(.96)'; const [x, y, w, q] = from; return `translate(${x + w / 2 - b.left - b.width / 2}px,${y + q / 2 - b.top - b.height / 2}px) scale(${Math.min(0.5, Math.max(0.12, w / b.width))})`; };
+export const isOpen = () => box.open, moving = () => closing || box.getAnimations().some(a => a.playState === 'running');
+export async function shut(then) {
+  if (!box.open || closing) return; closing = true; box.classList.remove('lit'); if (!still) await box.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: 0.55 }, { transform: small(), opacity: 0 }], { duration: 300, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }).finished;
+  box.close(); box.getAnimations().forEach(a => a.cancel()); closing = false; const f = gone; gone = null; if (typeof then === 'function') then(); else f?.();
+}
+/** rect = where the thing is on the screen; the card grows from there */
+export function openPanel(id, D, { rect = null, onclose = null, go = null } = {}) {
+  if (!box.isConnected) { document.body.append(box); torn(box, 13); torn(box.firstChild, 4); } from = rect; gone = onclose; box.className = `torn ${id}`; body.replaceChildren(...VIEWS[id](D, { go })); const t = body.querySelector('h2'); t.id = 'panel-title'; t.tabIndex = -1; box.setAttribute('aria-labelledby', 'panel-title'); box.showModal(); body.scrollTop = 0; (body.querySelector('#term-in') || t).focus({ preventScroll: true }); requestAnimationFrame(() => box.classList.add('lit'));
+  if (still) return; box.animate([{ transform: small(), opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.85,.25,1)' }); [...body.children].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 170 + i * 60, easing: 'ease-out', fill: 'backwards' }));
+}

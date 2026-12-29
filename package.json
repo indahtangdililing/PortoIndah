@@ -1,0 +1,16 @@
+{
+  "name": "portoindah",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.mjs",
+    "bundle": "esbuild src.js --bundle --minify --format=esm --outfile=room.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

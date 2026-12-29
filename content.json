@@ -1,0 +1,714 @@
+{
+ "profile": {
+  "photo": "/img/indah.webp",
+  "photoAlt": "Indah sitting on a campus ledge in a green jacket, smiling",
+  "name": "Indah Novita Tangdililing",
+  "story": "Hi, I’m Indah.\nI’m currently studying Informatics Engineering at Institut Teknologi Bandung. I have a strong passion for using technology to create positive social impact. I enjoy doing teamwork and am committed to continuous personal growth and meaningful contribution. Have a look around, the room is open!"
+ },
+ "projects": [
+  {
+   "id": "mbis",
+   "name": "M-BIS",
+   "kind": "Sales and CRM app",
+   "summary": "An app Askrindo uses to follow agents, customers and sales pipelines, built during my internship in a team of three.",
+   "points": [
+    "Role-based access on every write endpoint",
+    "KPI dashboards that open into their details",
+    "Visit map linked to customer pages"
+   ],
+   "stack": "Java, Spring Boot, PostgreSQL, Flutter, Docker",
+   "tags": [
+    "web"
+   ],
+   "featured": true,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "signing",
+   "name": "Release Signing CLI",
+   "kind": "Cryptography tool",
+   "summary": "Signs software releases and checks that nobody has changed them.",
+   "points": [
+    "RSA-PSS, ECDSA P-256 and Ed25519 signatures",
+    "Trust store that decides which keys may sign a package",
+    "Runs as a container inside a CI pipeline"
+   ],
+   "stack": "Go, Cobra, Docker",
+   "tags": [
+    "security",
+    "systems"
+   ],
+   "featured": true,
+   "link": "https://github.com/sbimasena/Tugas3_IF4020_17",
+   "image": ""
+  },
+  {
+   "id": "raft",
+   "name": "Raft key-value store",
+   "kind": "Distributed system",
+   "summary": "A key-value store that keeps its copies in agreement when machines fail.",
+   "points": [
+    "Log replication",
+    "Write-ahead log",
+    "Snapshots that keep the log short"
+   ],
+   "stack": "Go",
+   "tags": [
+    "systems"
+   ],
+   "featured": true,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "bpom",
+   "name": "BPOM product analysis",
+   "kind": "Data collection and analysis",
+   "summary": "Collects registered traditional medicines and supplements, then maps which ingredients appear together.",
+   "points": [
+    "22,731 product records",
+    "19 health indications",
+    "Ingredient network maps"
+   ],
+   "stack": "Python, pandas, VOSviewer",
+   "tags": [
+    "data"
+   ],
+   "featured": true,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "ditmawa",
+   "name": "ITB Student Affairs website",
+   "kind": "Website and CMS",
+   "summary": "The rebuild of ITB’s student affairs website, with a CMS its staff can run themselves.",
+   "points": [
+    "Pages, submission periods and forms edited without code",
+    "Student organisation registration and funding reports",
+    "Excel import and PDF output"
+   ],
+   "stack": "Laravel 12, Filament 4, MySQL",
+   "tags": [
+    "web"
+   ],
+   "featured": true,
+   "link": "https://kemahasiswaan.itb.ac.id",
+   "image": ""
+  },
+  {
+   "id": "luma-os",
+   "name": "Luma_OSjang",
+   "kind": "Custom operating system",
+   "summary": "A 32-bit operating system written from the bootloader up.",
+   "points": [
+    "Protected-mode boot, interrupt handling and keyboard driver",
+    "Block-based EXT2 filesystem on a 4 MB disk image",
+    "Memory paging and context switching"
+   ],
+   "stack": "C, Assembly, Shell",
+   "tags": [
+    "systems"
+   ],
+   "featured": true,
+   "link": "https://github.com/indahtangdililing/Luma_OSjang",
+   "image": ""
+  },
+  {
+   "id": "ckks",
+   "name": "Encrypted online shop",
+   "kind": "Homomorphic encryption",
+   "summary": "A shop whose server works out bills and balances without ever decrypting them.",
+   "points": [
+    "CKKS homomorphic encryption",
+    "Bills calculated directly on encrypted values",
+    "Encrypted transaction history"
+   ],
+   "stack": "Go, Lattigo, PostgreSQL",
+   "tags": [
+    "security",
+    "web"
+   ],
+   "featured": false,
+   "link": "https://github.com/bevindav/Tugas4_IF4020_17",
+   "image": ""
+  },
+  {
+   "id": "soni",
+   "name": "SONI-128",
+   "kind": "Block cipher",
+   "summary": "A 128-bit block cipher designed and tested as a team of four.",
+   "points": [
+    "Four-branch Feistel network",
+    "ECB, CBC, CFB, OFB and CTR modes",
+    "Library and command line"
+   ],
+   "stack": "Python",
+   "tags": [
+    "security"
+   ],
+   "featured": false,
+   "link": "https://if-4020-tugas2-07.vercel.app/",
+   "image": ""
+  },
+  {
+   "id": "monggo",
+   "name": "MonggoDB",
+   "kind": "Mini database system",
+   "summary": "A small database system, with a checker that proves its transactions behave.",
+   "points": [
+    "Serializability verifier",
+    "Multithreaded test driver"
+   ],
+   "stack": "Java",
+   "tags": [
+    "systems"
+   ],
+   "featured": false,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "student-predictor",
+   "name": "AI Student Predictor",
+   "kind": "Classification model",
+   "summary": "Predicts whether a student will drop out, stay enrolled or graduate. Our team finished first on the class Kaggle leaderboard.",
+   "points": [
+    "SVM, logistic regression and a C4.5 decision tree",
+    "5-fold cross-validation on 3,096 student records",
+    "Feature engineering and class-weight balancing"
+   ],
+   "stack": "Python",
+   "tags": [
+    "data"
+   ],
+   "featured": false,
+   "link": "https://github.com/indahtangdililing/tubes2-ai-katakefasangkabaik",
+   "image": "/img/student-predictor.webp"
+  },
+  {
+   "id": "bidbunny",
+   "name": "BidBunny",
+   "kind": "Auction platform",
+   "summary": "An online auction house where bids land in real time.",
+   "points": [
+    "Real-time bidding",
+    "User authentication",
+    "Responsive interface"
+   ],
+   "stack": "Next.js, TypeScript, PostgreSQL, TailwindCSS",
+   "tags": [
+    "web"
+   ],
+   "featured": false,
+   "link": "",
+   "image": "/img/bidbunny.webp"
+  },
+  {
+   "id": "nimons360",
+   "name": "Nimons360",
+   "kind": "Family monitoring app",
+   "summary": "An Android app that lets a family share location, messages and live video.",
+   "points": [
+    "GPS tracking over WebSocket, with offline maps",
+    "JWT auth and encrypted on-device storage",
+    "Livestreaming through LiveKit"
+   ],
+   "stack": "Kotlin, Jetpack Compose, Room, Hilt, Retrofit, LiveKit",
+   "tags": [
+    "web",
+    "systems"
+   ],
+   "featured": false,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "tcp",
+   "name": "TCP-like transport layer",
+   "kind": "Network protocol",
+   "summary": "Reliable delivery built on top of UDP, handshake included.",
+   "points": [
+    "3-way handshake and orderly termination",
+    "4-frame sliding window with timeout recovery",
+    "16-bit checksums to catch corrupted packets"
+   ],
+   "stack": "Python, socket, threading",
+   "tags": [
+    "systems"
+   ],
+   "featured": false,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "nimonspedia",
+   "name": "Nimonspedia",
+   "kind": "Marketplace",
+   "summary": "A marketplace with live auctions and chat.",
+   "points": [
+    "Bidding and chat over WebSocket",
+    "Session handling with Redis",
+    "Responsive interface"
+   ],
+   "stack": "React (Vite), Node.js, PHP, Redis",
+   "tags": [
+    "web"
+   ],
+   "featured": false,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "owca",
+   "name": "O.W.C.A. Logistics",
+   "kind": "Logistics system",
+   "summary": "A desktop app for managing shipments and couriers.",
+   "points": [
+    "Plugin architecture for adding features at runtime",
+    "Role-based access control",
+    "Shipment tracking"
+   ],
+   "stack": "Java, JavaFX, Maven, JSON",
+   "tags": [
+    "systems"
+   ],
+   "featured": false,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "ats",
+   "name": "Applicant Tracking System",
+   "kind": "CV screening",
+   "summary": "Finds the right candidates by searching inside their CVs.",
+   "points": [
+    "Knuth-Morris-Pratt and Boyer-Moore matching",
+    "Fuzzy search",
+    "Text extraction from PDFs"
+   ],
+   "stack": "Python, Flask, MySQL",
+   "tags": [
+    "data",
+    "algo"
+   ],
+   "featured": false,
+   "link": "https://github.com/indahtangdililing/Tubes3_string-mancing",
+   "image": ""
+  },
+  {
+   "id": "ffnn",
+   "name": "Neural network from scratch",
+   "kind": "Student placement predictor",
+   "summary": "A feedforward neural network built with NumPy, reaching 75% accuracy.",
+   "points": [
+    "Hand-written layers, activations and loss",
+    "Mini-batch training with metrics",
+    "Hyperparameter experiments"
+   ],
+   "stack": "Python, NumPy, pandas, scikit-learn",
+   "tags": [
+    "data"
+   ],
+   "featured": false,
+   "link": "https://github.com/sbimasena/Feedforward-Neural-Network_MajangLu",
+   "image": ""
+  },
+  {
+   "id": "pascal",
+   "name": "Indonesian Pascal compiler",
+   "kind": "Compiler",
+   "summary": "A Pascal-S compiler whose keywords are in Indonesian.",
+   "points": [
+    "DFA-based lexer",
+    "Syntax and semantic analysis",
+    "Abstract syntax tree"
+   ],
+   "stack": "Python",
+   "tags": [
+    "systems"
+   ],
+   "featured": false,
+   "link": "https://github.com/indahtangdililing/NTT-Tubes-IF2224",
+   "image": ""
+  },
+  {
+   "id": "minekrep",
+   "name": "Minekrep",
+   "kind": "Recipe finder",
+   "summary": "Finds how to make any element in Little Alchemy 2.",
+   "points": [
+    "Multithreaded BFS and DFS",
+    "Web scraping",
+    "Runs in Docker"
+   ],
+   "stack": "Go, React, Node.js, Docker",
+   "tags": [
+    "web",
+    "algo"
+   ],
+   "featured": false,
+   "link": "https://github.com/indahtangdililing/Tubes2_Minekrep",
+   "image": ""
+  },
+  {
+   "id": "scheduler",
+   "name": "Local search scheduler",
+   "kind": "Course timetabling",
+   "summary": "Builds a university timetable with as few clashes as possible.",
+   "points": [
+    "Genetic algorithm",
+    "Simulated annealing",
+    "Hill climbing"
+   ],
+   "stack": "Python",
+   "tags": [
+    "algo",
+    "data"
+   ],
+   "featured": false,
+   "link": "https://github.com/indahtangdililing/Tubes1AI-noname",
+   "image": ""
+  },
+  {
+   "id": "quadtree",
+   "name": "Quadtree compression",
+   "kind": "Image compressor",
+   "summary": "Shrinks images by splitting them into ever smaller blocks.",
+   "points": [
+    "Quadtree compression",
+    "GIF export of the process"
+   ],
+   "stack": "Java",
+   "tags": [
+    "algo"
+   ],
+   "featured": false,
+   "link": "https://github.com/indahtangdililing/Tucil2_13523047_13523139",
+   "image": ""
+  },
+  {
+   "id": "poposhiroyo",
+   "name": "PopoShiroyo",
+   "kind": "Robot battle",
+   "summary": "Greedy bots that fight in Robocode Tank Royale.",
+   "points": [
+    "Enemy tracking",
+    "Spiral and zig-zag movement"
+   ],
+   "stack": "Java",
+   "tags": [
+    "algo"
+   ],
+   "featured": false,
+   "link": "https://github.com/indahtangdililing/Tubes1_PopoShiroyo",
+   "image": ""
+  },
+  {
+   "id": "purry",
+   "name": "Purry Leveling",
+   "kind": "RPG game",
+   "summary": "A turn-based dungeon RPG.",
+   "points": [
+    "Character classes and inventory",
+    "Randomised dungeons"
+   ],
+   "stack": "C++",
+   "tags": [
+    "algo"
+   ],
+   "featured": false,
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "iq",
+   "name": "IQ Puzzle Pro solver",
+   "kind": "Puzzle solver",
+   "summary": "Solves the IQ Puzzle Pro board game by brute force.",
+   "points": [
+    "Custom board shapes",
+    "Exports the solution"
+   ],
+   "stack": "Java",
+   "tags": [
+    "algo"
+   ],
+   "featured": false,
+   "link": "https://github.com/indahtangdililing/Tucil1_13523047",
+   "image": ""
+  }
+ ],
+ "work": [
+  {
+   "id": "ditmawa",
+   "role": "IT Vendor",
+   "org": "Direktorat Kemahasiswaan ITB",
+   "period": "Sep 2026 – Present",
+   "points": [
+    "Rebuilding the student affairs website with a small team",
+    "Built a CMS for pages, submission periods and forms",
+    "Built organisation registration and funding reports"
+   ],
+   "stack": "Laravel 12, Filament 4, MySQL"
+  },
+  {
+   "id": "askrindo",
+   "role": "Software Engineer Intern",
+   "org": "Askrindo, Digital Transformation Division",
+   "period": "Jun – Aug 2026",
+   "points": [
+    "M-BIS: sales and CRM app, from API to mobile screen, in a team of three",
+    "Lexicon: staging deployment and performance work on a searchable regulation repository",
+    "Role-based access control and code quality fixes"
+   ],
+   "stack": "Java, Spring Boot, PostgreSQL, Flutter, Next.js, Docker"
+  }
+ ],
+ "organisations": [
+  {
+   "id": "sekjen",
+   "role": "Secretary General",
+   "org": "HMIF ITB",
+   "period": "Jul 2026 – Present",
+   "detail": "The Informatics students’ association at ITB."
+  },
+  {
+   "id": "menteri",
+   "role": "Deputy Minister of Work Accountability",
+   "org": "Kabinet KM ITB",
+   "period": "Jul 2025 – Apr 2026",
+   "detail": "Audited the goals and key results of programs across every ministry in the cabinet."
+  },
+  {
+   "id": "wisuda",
+   "role": "Chairman, April graduation",
+   "org": "HMIF ITB",
+   "period": "Feb – Apr 2025",
+   "detail": "Led a committee of 100+ through planning, budget and the day itself."
+  }
+ ],
+ "skills": [
+  {
+   "id": "websec",
+   "name": "Web security",
+   "logo": "shield"
+  },
+  {
+   "id": "sklearn",
+   "name": "scikit-learn",
+   "logo": "scikitlearn"
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "logo": "python"
+  },
+  {
+   "id": "cpp",
+   "name": "C++",
+   "logo": "cplusplus"
+  },
+  {
+   "id": "go",
+   "name": "Go",
+   "logo": "go"
+  },
+  {
+   "id": "spring",
+   "name": "Java, Spring Boot",
+   "logo": "springboot"
+  },
+  {
+   "id": "laravel",
+   "name": "Laravel",
+   "logo": "laravel"
+  },
+  {
+   "id": "flutter",
+   "name": "Flutter",
+   "logo": "flutter"
+  },
+  {
+   "id": "postgres",
+   "name": "PostgreSQL",
+   "logo": "postgresql"
+  },
+  {
+   "id": "docker",
+   "name": "Docker",
+   "logo": "docker"
+  }
+ ],
+ "books": [
+  {
+   "id": "b1",
+   "title": "Norwegian Wood",
+   "author": "Haruki Murakami",
+   "status": "finished",
+   "rating": "",
+   "year": "",
+   "note": "",
+   "link": "",
+   "cover": "",
+   "ol": "13613167",
+   "pages": "317"
+  },
+  {
+   "id": "b2",
+   "title": "The Seven Husbands of Evelyn Hugo",
+   "author": "Taylor Jenkins Reid",
+   "status": "finished",
+   "rating": "",
+   "year": "",
+   "note": "",
+   "link": "",
+   "cover": "",
+   "ol": "8354226",
+   "pages": "400"
+  },
+  {
+   "id": "b3",
+   "title": "The Five People You Meet in Heaven",
+   "author": "Mitch Albom",
+   "status": "finished",
+   "rating": "",
+   "year": "",
+   "note": "",
+   "link": "",
+   "cover": "",
+   "ol": "12553870",
+   "pages": "223"
+  },
+  {
+   "id": "b4",
+   "title": "Conversations on Love",
+   "author": "Natasha Lunn",
+   "status": "finished",
+   "rating": "",
+   "year": "",
+   "note": "",
+   "link": "",
+   "cover": "",
+   "ol": "11580081",
+   "pages": "288"
+  },
+  {
+   "id": "b5",
+   "title": "Tuesdays with Morrie",
+   "author": "Mitch Albom",
+   "status": "finished",
+   "rating": "",
+   "year": "",
+   "note": "",
+   "link": "",
+   "cover": "",
+   "ol": "12560417",
+   "pages": "202"
+  },
+  {
+   "id": "b6",
+   "title": "Animal Farm",
+   "author": "George Orwell",
+   "status": "finished",
+   "rating": "",
+   "year": "",
+   "note": "",
+   "link": "",
+   "cover": "",
+   "ol": "11261770",
+   "pages": "128"
+  }
+ ],
+ "papers": [
+  {
+   "id": "ecdsa",
+   "title": "Recovering ECDSA keys from leaked nonce bits",
+   "detail": "Shows how a few leaked bits per signature are enough to rebuild a private key, over 2,010 attack trials.",
+   "topic": "Lattices, LLL and BKZ, cryptography",
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "cards",
+   "title": "Replay and rollback attacks on stored-value cards",
+   "detail": "Simulates five attacks on offline payment cards and compares which protections stop them.",
+   "topic": "MACs, transaction counters, payment security",
+   "link": "",
+   "image": ""
+  },
+  {
+   "id": "paper2",
+   "title": "Eigenvalues and guitar timbre",
+   "detail": "What linear algebra says about why one acoustic guitar sounds different from another.",
+   "topic": "Linear algebra, vibration physics",
+   "link": "https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2024-2025/Makalah/Makalah-IF2123-Algeo-2024%20(52).pdf",
+   "image": "/img/paper2.webp"
+  },
+  {
+   "id": "paper1",
+   "title": "Genetic variation detection",
+   "detail": "Using combinatorics and parallel processing to spot genetic variation in large populations.",
+   "topic": "Combinatorics, graph theory",
+   "link": "https://informatika.stei.itb.ac.id/~rinaldi.munir/Matdis/2024-2025/Makalah/Makalah-IF1220-Matdis-2024%20(166).pdf",
+   "image": "/img/paper1.webp"
+  },
+  {
+   "id": "paper3",
+   "title": "Greedy daily scheduler",
+   "detail": "Planning a day automatically by weighing priorities against time.",
+   "topic": "Greedy algorithms, heuristics",
+   "link": "https://informatika.stei.itb.ac.id/~rinaldi.munir/Stmik/2024-2025/Makalah2025/Makalah-IF2211-Strategi-Algoritma-2025%20(126).pdf",
+   "image": "/img/paper3.webp"
+  },
+  {
+   "id": "paper4",
+   "title": "A simple electric generator",
+   "detail": "Building a small generator from Faraday’s and Lenz’s laws, then measuring it.",
+   "topic": "Electromagnetism",
+   "link": "https://drive.google.com/file/d/1u3-_bupaLDPMQi3ra62wDxxG5w_usj9D/view?usp=sharing",
+   "image": "/img/paper4.webp"
+  }
+ ],
+ "contact": [
+  {
+   "id": "email",
+   "label": "Email",
+   "text": "indahtangdililing@gmail.com",
+   "link": "mailto:indahtangdililing@gmail.com"
+  },
+  {
+   "id": "wa",
+   "label": "WhatsApp",
+   "text": "Send a message",
+   "link": "https://wa.me/6281295694097"
+  },
+  {
+   "id": "in",
+   "label": "LinkedIn",
+   "text": "Indah Novita Tangdililing",
+   "link": "https://www.linkedin.com/in/indah-tangdililing-7689731b4/"
+  },
+  {
+   "id": "gh",
+   "label": "GitHub",
+   "text": "@indahtangdililing",
+   "link": "https://github.com/indahtangdililing"
+  },
+  {
+   "id": "ig",
+   "label": "Instagram",
+   "text": "@indahtangdililing",
+   "link": "https://instagram.com/indahtangdililing"
+  }
+ ],
+ "photos": [
+  {
+   "id": "campus",
+   "image": "/img/indah.webp",
+   "caption": "A quiet spot on campus.",
+   "place": "Bandung"
+  }
+ ]
+}

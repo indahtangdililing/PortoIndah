@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin situs</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<form id="login" hidden><h1>Admin situs</h1><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><button class="main">Masuk</button><p id="why" role="alert"></p></form>
+<div id="app" hidden>
+<header><h1>Admin situs</h1><a href="/" target="_blank" rel="noopener">Lihat situs</a><button type="button" id="out">Keluar</button></header>
+<nav id="tabs" aria-label="Bagian"></nav>
+<main><div id="list"></div><section id="edit" aria-live="off"></section></main>
+<footer><p id="state" role="status"></p><label id="oldwrap">Riwayat <select id="old"></select></label><button type="button" id="undo" disabled>Urungkan</button><button type="button" id="save" class="main" disabled>Simpan</button></footer>
+</div>
+<p id="boot">Memuat…</p>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
